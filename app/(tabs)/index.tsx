@@ -1,6 +1,6 @@
-import React, { useState } from "react";
 import Slider from "@react-native-community/slider";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function App() {
   const [age, setAge] = useState(20);
@@ -17,25 +17,25 @@ export default function App() {
   const getStatus = () => {
     if (!bmi) return "";
 
-    if (bmi < 18.5) return "⚠️ Maigreur";
-    if (bmi < 25) return "✅ Normal";
-    if (bmi < 30) return "⚠️ Surpoids";
-    return "🚨 Obésité";
+    if (bmi < 18.5) return "Maigreur";
+    if (bmi < 25) return "Normal";
+    if (bmi < 30) return "Surpoids";
+    return "Obésité";
   };
 
   const getAdvice = () => {
     if (!bmi) return "";
 
     if (bmi < 18.5) {
-      return "👉 Mange plus de protéines, fais de la musculation et augmente les calories.";
+      return "Mange plus de protéines, fais de la musculation et augmente les calories.";
     }
     if (bmi < 25) {
-      return "👉 Continue ton mode de vie sain 💪 alimentation équilibrée + sport.";
+      return "Continue ton mode de vie sain alimentation équilibrée + sport.";
     }
     if (bmi < 30) {
-      return "👉 Réduis sucre et fast-food, fais du cardio 3-4x/semaine.";
+      return "Réduis sucre et fast-food, fais du cardio 3-4x/semaine.";
     }
-    return "👉 Consulte un médecin, change alimentation + activité physique régulière.";
+    return "Consulte un médecin, change alimentation + activité physique régulière.";
   };
 
   return (
@@ -47,6 +47,7 @@ export default function App() {
         minimumValue={10}
         maximumValue={80}
         value={age}
+        step={1}
         onValueChange={setAge}
       />
 
@@ -55,6 +56,7 @@ export default function App() {
         minimumValue={30}
         maximumValue={150}
         value={weight}
+        step={1}
         onValueChange={setWeight}
       />
 
@@ -63,6 +65,7 @@ export default function App() {
         minimumValue={120}
         maximumValue={220}
         value={height}
+        step={1}
         onValueChange={setHeight}
       />
 
